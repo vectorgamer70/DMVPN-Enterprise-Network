@@ -1,0 +1,45 @@
+inserthostname-here:~$ ifconfig
+eth0      Link encap:Ethernet  HWaddr 52:54:00:D3:4A:06  
+          inet addr:10.1.10.10  Bcast:0.0.0.0  Mask:255.255.255.0
+          inet6 addr: fe80::5054:ff:fed3:4a06/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:32 errors:0 dropped:11 overruns:0 frame:0
+          TX packets:18 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:2522 (2.4 KiB)  TX bytes:1468 (1.4 KiB)
+
+inserthostname-here:~$ ping -c 5 10.2.10.10
+PING 10.2.10.10 (10.2.10.10): 56 data bytes
+64 bytes from 10.2.10.10: seq=0 ttl=42 time=218.222 ms
+64 bytes from 10.2.10.10: seq=1 ttl=42 time=20.249 ms
+64 bytes from 10.2.10.10: seq=2 ttl=42 time=26.058 ms
+64 bytes from 10.2.10.10: seq=3 ttl=42 time=22.865 ms
+64 bytes from 10.2.10.10: seq=4 ttl=42 time=59.966 ms
+
+--- 10.2.10.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 20.249/69.472/218.222 ms
+
+inserthostname-here:~$ ping -c 5 10.2.20.10
+PING 10.2.20.10 (10.2.20.10): 56 data bytes
+64 bytes from 10.2.20.10: seq=0 ttl=42 time=74.226 ms
+64 bytes from 10.2.20.10: seq=1 ttl=42 time=29.764 ms
+64 bytes from 10.2.20.10: seq=2 ttl=42 time=33.115 ms
+64 bytes from 10.2.20.10: seq=3 ttl=42 time=26.740 ms
+64 bytes from 10.2.20.10: seq=4 ttl=42 time=30.208 ms
+
+--- 10.2.20.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 26.740/38.810/74.226 ms
+inserthostname-here:~$ ping -c 5 10.3.1.10
+PING 10.3.1.10 (10.3.1.10): 56 data bytes
+64 bytes from 10.3.1.10: seq=0 ttl=42 time=127.656 ms
+64 bytes from 10.3.1.10: seq=1 ttl=42 time=59.690 ms
+64 bytes from 10.3.1.10: seq=2 ttl=42 time=22.794 ms
+64 bytes from 10.3.1.10: seq=3 ttl=42 time=32.184 ms
+64 bytes from 10.3.1.10: seq=4 ttl=42 time=26.673 ms
+
+--- 10.3.1.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 22.794/53.799/127.656 ms
+inserthostname-here:~$ 

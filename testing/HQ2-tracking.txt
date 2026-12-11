@@ -1,0 +1,11 @@
+hq2#show track
+Track 20
+  IP SLA 20 reachability
+  Reachability is Up
+    2 changes, last change 13:31:36
+  Latest operation return code: OK
+  Latest RTT (millisecs) 10
+  Tracked by:
+    HSRP GigabitEthernet0/1.10 1
+    HSRP GigabitEthernet0/1.20 1
+    HSRP GigabitEthernet0/1.99 1

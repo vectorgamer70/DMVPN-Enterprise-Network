@@ -1,0 +1,6 @@
+BRANCH1_1#show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+1.1.1.2         2.2.2.2         QM_IDLE           1001 ACTIVE
+
+IPv6 Crypto ISAKMP SA

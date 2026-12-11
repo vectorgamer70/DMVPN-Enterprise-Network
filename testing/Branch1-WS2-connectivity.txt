@@ -1,0 +1,33 @@
+Branch1_WS2:~$ ifconfig
+eth0      Link encap:Ethernet  HWaddr 52:54:00:40:CE:97  
+          inet addr:10.2.20.10  Bcast:0.0.0.0  Mask:255.255.255.0
+          inet6 addr: fe80::5054:ff:fe40:ce97/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:11 errors:0 dropped:5 overruns:0 frame:0
+          TX packets:10 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:670 (670.0 B)  TX bytes:796 (796.0 B)
+
+Branch1_WS2:~$ ping -c 5 10.1.10.10
+PING 10.1.10.10 (10.1.10.10): 56 data bytes
+64 bytes from 10.1.10.10: seq=0 ttl=42 time=38.805 ms
+64 bytes from 10.1.10.10: seq=1 ttl=42 time=38.857 ms
+64 bytes from 10.1.10.10: seq=2 ttl=42 time=37.700 ms
+64 bytes from 10.1.10.10: seq=3 ttl=42 time=47.041 ms
+64 bytes from 10.1.10.10: seq=4 ttl=42 time=46.631 ms
+
+--- 10.1.10.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 37.700/41.806/47.041 ms
+Branch1_WS2:~$ ping -c 5 10.3.1.10
+PING 10.3.1.10 (10.3.1.10): 56 data bytes
+64 bytes from 10.3.1.10: seq=0 ttl=42 time=39.876 ms
+64 bytes from 10.3.1.10: seq=1 ttl=42 time=45.904 ms
+64 bytes from 10.3.1.10: seq=2 ttl=42 time=57.100 ms
+64 bytes from 10.3.1.10: seq=3 ttl=42 time=34.286 ms
+64 bytes from 10.3.1.10: seq=4 ttl=42 time=83.030 ms
+
+--- 10.3.1.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 34.286/52.039/83.030 ms
+Branch1_WS2:~$ 

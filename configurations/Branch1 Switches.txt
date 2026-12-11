@@ -1,0 +1,341 @@
+Branch1Sw1#sh run
+Building configuration...
+
+Current configuration : 4185 bytes
+!
+! Last configuration change at 23:48:07 UTC Thu Dec 10 2026
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Branch1Sw1
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+!
+aaa session-id common
+!
+!         
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!         
+!
+!
+crypto pki trustpoint TP-self-signed-2039811
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039811
+ revocation-check none
+ rsakeypair TP-self-signed-2039811
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039811
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38313130 1E170D32 36313231 30323333 3533385A 
+  170D3336 31323039 32333335 33385A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313130 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  B21D52CE CD752F51 42BC69C9 F9344D84 1FF5782E D7F5ECA2 9E0173BE 264DE05D 
+  87E76440 91D00300 8EEF3D45 B0C114FA 83225E08 AAC61D69 7BAFB646 011B5C06 
+  62291D12 2903AACE AF73EEF7 F4702446 CA2B3A3F BF3416AE A13B0FEA 27B6A875 
+  7AB8EA65 A5C82416 D3C51A60 AF5F43AA 0E9F81D5 DE94A33D 72C112AE C6F6392A 
+  3892C703 77D93DF4 2850A4E6 13C1BF2A 38A84E6B F46DED7F A89DC1AA 9BA89100 
+  B0042AE5 62E2074E F5FD14C6 708C3DE9 E031BB29 473BAF2C 8A1C8CB6 3F8508F5 
+  6985446E 56BB4CB1 25AFE8CF BBE0E0DB 4A8EC456 D0C9D14D 7E77F6DC DB3073A6 
+  0861892B 85415795 99D7D048 1D6462B5 DDB37EE2 214B5C96 1488091D 5F9C1043 
+  02030100 01A35330 51301D06 03551D0E 04160414 DBAF8347 230CB76A D8EC149C 
+  F3DBC0C3 6377F249 301F0603 551D2304 18301680 14DBAF83 47230CB7 6AD8EC14 
+  9CF3DBC0 C36377F2 49300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 01007A09 AC49F525 9167A483 9A0358C6 9B8B7340 
+  B35F3387 33B2818A 047B50BB F2FE4B41 07216868 88608533 3AFFB1E1 DD31EC53 
+  BDBA59F8 77B32D68 1BBC068C 5A58F7B8 0BE00AB2 3F803B30 DC0E4765 0BD45D5B 
+  0CB49314 07AE5688 7FF1046B 0E62D74E 8EF0E0B4 DF62742E 66D6D78E 1E585972 
+  F6A61DA4 C5153643 73B141B3 C276EDFE 0C3E51EC 0222CCCD D43E8075 58299574 
+  594FBA0A 5F3BA374 C85D7EDB F21700B9 65207802 3584CDBF E5A64DD3 AA9E5446 
+  6EF6F9A0 3FBA3C90 A279AB33 0FEDE923 5E36A88D 8CC85B69 5FC52BD2 8FCA5357 
+  2F1796A8 AFBAFA88 B675E227 F205FB6B C660980D C62F219E B20DCA4E D3A89D05 
+  64A6F864 A6663420 837F93BE FC3F
+        quit
+!
+!
+memory free low-watermark processor 79236
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+spanning-tree vlan 10,20,99 priority 4096
+!
+enable secret 9 $9$NSIviYyNEsfeck$f3ZuCj7e.Q1xvaO2HMIc5E8Zpgi2buadM8jxTN/A9FA
+!
+username cisco privilege 15 password 0 cisco
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Ethernet0/2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/3
+ switchport access vlan 10
+ switchport mode access
+!
+interface Vlan99
+ ip address 10.2.99.10 255.255.255.0
+!
+ip default-gateway 10.2.99.1
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh bulk-mode 131072
+ip route 10.1.10.10 255.255.255.255 10.2.99.1
+!
+no logging btrace
+ip access-list standard 10
+ 10 permit 10.1.10.10
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+!
+!
+end
+
+Branch1Sw2#sh run
+Building configuration...
+
+Current configuration : 4152 bytes
+!
+! Last configuration change at 23:49:20 UTC Thu Dec 10 2026 by cisco
+!
+version 17.18
+service timestamps debug datetime msec
+service timestamps log datetime msec
+!
+hostname Branch1Sw2
+!
+boot-start-marker
+boot-end-marker
+!
+!
+aaa new-model
+!
+!
+aaa authentication login default local
+!
+!
+aaa session-id common
+!
+!         
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+ip domain name example.com
+ip cef
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!         
+!
+!
+crypto pki trustpoint TP-self-signed-2039812
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039812
+ revocation-check none
+ rsakeypair TP-self-signed-2039812
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039812
+ certificate self-signed 01
+  3082032A 30820212 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030 
+  2E312C30 2A060355 04030C23 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32303339 38313230 1E170D32 36313231 30323333 3534365A 
+  170D3336 31323039 32333335 34365A30 2E312C30 2A060355 04030C23 494F532D 
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313230 
+  82012230 0D06092A 864886F7 0D010101 05000382 010F0030 82010A02 82010100 
+  B32C14B3 D7B0E2A6 6216FBD3 B9858B4E 41889DA0 A563F666 0CB11962 A7B7C372 
+  F49D5FF2 E33FA793 AF4BA290 B4057E95 3A070808 57713688 DCDA369E 529978EA 
+  42ABF7BD 0F04564E 8D2BFA7F 795DAF30 32D14205 8FD8023B 1A1576D9 21E82514 
+  60FC14A7 7F304CC0 5EBD0825 D5FC469C B9539F82 43BF2506 948499AF DABDE3B0 
+  CCD9F8A7 884AFB6A 7FA500CE 37E70858 65A8B152 BBD72849 C06ABD24 C1AA6D36 
+  1C617393 4ECE0B44 62B6ED9A 4CA4474A 610CC33F 35FCA610 BD0D69EF 2E9433A2 
+  27DA646F 686E9E6E 8330B200 1555038A A5E84157 6BD3478B AD5E6C2A E1EC05A4 
+  CED1D32B F74FB4E7 5D9F1986 AF428368 75372E9E 3A8CE148 FDDCA91A 6BC0F5A7 
+  02030100 01A35330 51301D06 03551D0E 04160414 3877CFB9 67D33510 107DB1B2 
+  EAB32AE1 ACD2FEE1 301F0603 551D2304 18301680 143877CF B967D335 10107DB1 
+  B2EAB32A E1ACD2FE E1300F06 03551D13 0101FF04 05300301 01FF300D 06092A86 
+  4886F70D 01010D05 00038201 010068D8 1C7F149C 32A58822 D3FE07F9 CF881D0C 
+  CC66B8C7 1098816C 4913A789 231201E5 9CEF09EC C860813E B0492ECF F7074734 
+  A1CE3C26 27BF501D 8FC4C9FE AA06EA5F C7F18F90 AEE74AF2 A839C2B1 B1550D55 
+  C30DB589 54BF1ADC 2922CBCD 1EC971E0 70D4F777 F213E210 5F37DB02 DB08A3D7 
+  669938C7 1BE74020 D5297E8A 6F87344E F0EFE52B BD44B39C 39360E5A AC3DE207 
+  576EC878 23E01BA3 470DCBC6 1464B5C4 0553645E D4D95C08 7E0FCDFA F3C97528 
+  96EA74B8 744243E9 EA19755A 8F4D427E D20144B9 3931C101 70A39E35 7AE707C3 
+  444179B7 6330D127 A85621FA D6418FDE 954BC23F 7FA2A6A8 4CBF2E0C 49C09872 
+  F879E65D 30ED30E0 A9E9A53B 7AFF
+        quit
+!
+!
+memory free low-watermark processor 79236
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+enable secret 9 $9$NSIviYyNEsfeck$f3ZuCj7e.Q1xvaO2HMIc5E8Zpgi2buadM8jxTN/A9FA
+!
+username cisco privilege 15 password 0 cisco
+!
+vlan internal allocation policy ascending
+!
+!
+!
+!
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/0
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Ethernet0/1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+ channel-group 1 mode desirable
+!
+interface Ethernet0/2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,99
+ switchport mode trunk
+!
+interface Ethernet0/3
+ switchport access vlan 20
+ switchport mode access
+!
+interface Vlan99
+ ip address 10.2.99.11 255.255.255.0
+!
+ip default-gateway 10.2.99.1
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+ip ssh bulk-mode 131072
+ip route 10.1.10.10 255.255.255.255 10.2.99.1
+!
+no logging btrace
+ip access-list standard 10
+ 10 permit 10.1.10.10
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ access-class 10 in
+ transport input ssh
+!
+!
+end
+

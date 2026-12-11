@@ -1,0 +1,20 @@
+BRANCH_2#show ip sla statistics
+IPSLAs Latest Operation Statistics
+
+IPSLA operation id: 10
+        Latest RTT: 5 milliseconds
+Latest operation start time: 07:16:44 eastern Fri Dec 11 2026
+Latest operation return code: OK
+Number of successes: 691
+Number of failures: 0
+Operation time to live: Forever
+
+
+
+IPSLA operation id: 20
+        Latest RTT: 10 milliseconds
+Latest operation start time: 07:16:42 eastern Fri Dec 11 2026
+Latest operation return code: OK
+Number of successes: 690
+Number of failures: 0
+Operation time to live: Forever

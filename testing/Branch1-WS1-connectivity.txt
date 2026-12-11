@@ -1,0 +1,48 @@
+inserthostname-here:~$ ifconfig
+eth0      Link encap:Ethernet  HWaddr 52:54:00:A4:48:A3  
+          inet addr:10.2.10.10  Bcast:0.0.0.0  Mask:255.255.255.0
+          inet6 addr: fe80::5054:ff:fea4:48a3/64 Scope:Link
+          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
+          RX packets:29 errors:0 dropped:10 overruns:0 frame:0
+          TX packets:22 errors:0 dropped:0 overruns:0 carrier:0
+          collisions:0 txqueuelen:1000 
+          RX bytes:2344 (2.2 KiB)  TX bytes:1720 (1.6 KiB)
+
+
+inserthostname-here:~$ ping -c 5 10.3.1.10
+PING 10.3.1.10 (10.3.1.10): 56 data bytes
+64 bytes from 10.3.1.10: seq=0 ttl=42 time=489.024 ms
+64 bytes from 10.3.1.10: seq=1 ttl=42 time=50.028 ms
+64 bytes from 10.3.1.10: seq=2 ttl=42 time=32.537 ms
+64 bytes from 10.3.1.10: seq=3 ttl=42 time=40.175 ms
+64 bytes from 10.3.1.10: seq=4 ttl=42 time=42.201 ms
+
+--- 10.3.1.10 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 32.537/130.793/489.024 ms
+inserthostname-here:~$ ping 10.1.20.10
+PING 10.1.20.10 (10.1.20.10): 56 data bytes
+64 bytes from 10.1.20.10: seq=0 ttl=42 time=116.419 ms
+64 bytes from 10.1.20.10: seq=1 ttl=42 time=32.922 ms
+64 bytes from 10.1.20.10: seq=2 ttl=42 time=32.021 ms
+64 bytes from 10.1.20.10: seq=3 ttl=42 time=44.751 ms
+64 bytes from 10.1.20.10: seq=4 ttl=42 time=34.713 ms
+64 bytes from 10.1.20.10: seq=5 ttl=42 time=38.894 ms
+64 bytes from 10.1.20.10: seq=6 ttl=42 time=33.367 ms
+64 bytes from 10.1.20.10: seq=7 ttl=42 time=33.075 ms
+
+--- 10.1.20.10 ping statistics ---
+8 packets transmitted, 8 packets received, 0% packet loss
+round-trip min/avg/max = 32.021/45.770/116.419 ms
+inserthostname-here:~$ ping 10.1.10.10
+PING 10.1.10.10 (10.1.10.10): 56 data bytes
+64 bytes from 10.1.10.10: seq=0 ttl=42 time=31.873 ms
+64 bytes from 10.1.10.10: seq=1 ttl=42 time=27.966 ms
+64 bytes from 10.1.10.10: seq=2 ttl=42 time=45.210 ms
+64 bytes from 10.1.10.10: seq=3 ttl=42 time=21.159 ms
+64 bytes from 10.1.10.10: seq=4 ttl=42 time=29.609 ms
+64 bytes from 10.1.10.10: seq=5 ttl=42 time=27.514 ms
+^C
+--- 10.1.10.10 ping statistics ---
+6 packets transmitted, 6 packets received, 0% packet loss
+round-trip min/avg/max = 21.159/30.555/45.210 ms

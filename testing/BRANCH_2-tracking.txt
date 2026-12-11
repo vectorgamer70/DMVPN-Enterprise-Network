@@ -1,0 +1,17 @@
+BRANCH_2#show track
+Track 10
+  IP SLA 10 reachability
+  Reachability is Up
+    1 change, last change 12:56:45
+  Latest operation return code: OK
+  Latest RTT (millisecs) 5
+  Tracked by:
+    Static IP Routing 0
+Track 20
+  IP SLA 20 reachability
+  Reachability is Up
+    1 change, last change 12:56:44
+  Latest operation return code: OK
+  Latest RTT (millisecs) 10
+  Tracked by:
+    Static IP Routing 0

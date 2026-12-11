@@ -1,0 +1,7 @@
+hq1#sh standby br
+                     P indicates configured to preempt.
+                     |
+Interface   Grp  Pri P State   Active          Standby         Virtual IP
+Gi0/1.10    1    150 P Active  local           10.1.10.3       10.1.10.1
+Gi0/1.20    1    150 P Active  local           10.1.20.3       10.1.20.1
+Gi0/1.99    1    150 P Active  local           10.1.99.3       10.1.99.1

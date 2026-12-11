@@ -1,0 +1,6 @@
+BRANCH_2#sh ip eigrp neigh
+EIGRP-IPv4 Neighbors for AS(1)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+1   10.9.1.1                Tu1                      14 00:14:52   31   186  0  47
+0   10.8.1.1                Tu0                      10 00:15:52   33   198  0  45

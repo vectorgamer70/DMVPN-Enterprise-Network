@@ -1,0 +1,12 @@
+Branch1Sw2#show vlan brief
+
+VLAN Name                             Status    Ports
+---- -------------------------------- --------- -------------------------------
+1    default                          active    
+10   WS1                              active    
+20   WS2                              active    Et0/3
+99   MANAGEMENT                       active    
+1002 fddi-default                     act/unsup 
+1003 token-ring-default               act/unsup 
+1004 fddinet-default                  act/unsup 
+1005 trnet-default                    act/unsup 

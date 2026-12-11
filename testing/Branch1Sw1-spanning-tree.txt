@@ -1,0 +1,8 @@
+Branch1Sw1#show spanning-tree root
+
+                                        Root    Hello Max Fwd
+Vlan                   Root ID          Cost    Time  Age Dly  Root Port
+---------------- -------------------- --------- ----- --- ---  ------------
+VLAN0010          4106 aabb.cc00.0300         0    2   20  15                  
+VLAN0020          4116 aabb.cc00.0300         0    2   20  15                  
+VLAN0099          4195 aabb.cc00.0300         0    2   20  15   

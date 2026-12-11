@@ -1,0 +1,10 @@
+hq1#show ip sla statistics
+IPSLAs Latest Operation Statistics
+
+IPSLA operation id: 10
+        Latest RTT: 4 milliseconds
+Latest operation start time: 07:19:57 eastern Fri Dec 11 2026
+Latest operation return code: OK
+Number of successes: 709
+Number of failures: 0
+Operation time to live: Forever

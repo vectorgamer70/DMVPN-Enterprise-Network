@@ -1,0 +1,7 @@
+hq2#show crypto isakmp sa
+IPv4 Crypto ISAKMP SA
+dst             src             state          conn-id status
+4.1.1.2         5.1.1.2         QM_IDLE           1002 ACTIVE
+4.1.1.2         6.1.1.2         QM_IDLE           1001 ACTIVE
+
+IPv6 Crypto ISAKMP SA
